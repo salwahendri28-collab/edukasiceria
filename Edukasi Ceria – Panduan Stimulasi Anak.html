@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edukasi Ceria – Panduan Stimulasi Anak</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fbfaf6;--surf:#fff;--ink:#1d2b2b;--mute:#566767;--teal:#0f5b5b;--sun:#f2b632;--line:#e3e0d5;--tealtx:#fff;--soft:#eef5f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191a;--surf:#172425;--ink:#eef2ef;--mute:#a7b8b5;--teal:#5fc2b8;--sun:#f2b632;--line:#2b3c3d;--tealtx:#10191a;--soft:#1b2c2d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10191a;--surf:#172425;--ink:#eef2ef;--mute:#a7b8b5;--teal:#5fc2b8;--sun:#f2b632;--line:#2b3c3d;--tealtx:#10191a;--soft:#1b2c2d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Nunito,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px 5vw;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:20px}
+nav{display:flex;gap:6px}
+nav a{padding:8px 14px;border-radius:99px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a[aria-current=page]{background:var(--teal);color:var(--tealtx)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:32px 5vw 64px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h2{font-size:24px;margin:32px 0 12px}
+p{max-width:62ch}
+.lead{color:var(--mute);font-size:19px}
+.ages{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.ages button{font:inherit;font-weight:800;padding:14px 22px;border-radius:16px;border:2px solid var(--teal);background:var(--surf);color:var(--ink);cursor:pointer}
+.ages button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1d2b2b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:18px;color:var(--teal)}
+.card p{margin:0}
+.note{background:var(--soft);border-left:5px solid var(--sun);padding:12px 16px;border-radius:8px;color:var(--mute);margin-top:20px;max-width:70ch}
+.act{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.tag{font-size:14px;font-weight:800;background:var(--soft);color:var(--teal);padding:2px 10px;border-radius:99px;white-space:nowrap}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,textarea{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+.btn{font:inherit;font-weight:800;margin-top:14px;padding:12px 22px;border:0;border-radius:12px;background:var(--teal);color:var(--tealtx);cursor:pointer}
+.btn.ghost{background:none;color:var(--mute);border:1px solid var(--line);margin:0;padding:6px 12px}
+.msg{min-height:24px;color:var(--teal);font-weight:600}
+ul{margin:6px 0 0;padding-left:20px}li{margin:4px 0}.sm{font-size:15px;color:var(--mute);margin-top:8px}.wide{grid-column:1/-1;background:var(--soft)}.warn{border-left:5px solid var(--sun)}.who{font-weight:800;color:var(--ink);margin-top:6px}.q{border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:10px 14px;background:var(--surf)}.q legend{font-weight:600;padding:0 6px}.opt{display:flex;flex-wrap:wrap;gap:4px 18px}.opt label{font-weight:400;margin:4px 0;display:flex;gap:6px;align-items:center}.opt input{width:auto}.res{background:var(--soft);border-left:5px solid var(--sun);border-radius:8px;padding:14px 18px;margin-top:16px;max-width:70ch}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row .btn{margin-top:10px}footer{padding:24px 5vw;color:var(--mute);border-top:1px solid var(--line);font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">Edukasi Ceria</div>
+</header>
+<main>
+<h1>Anak Ibu/Bapak usia berapa?</h1>
+<p class="lead">Pilih usia anak untuk melihat contoh kegiatan bermain yang bisa dilakukan di rumah, dikelompokkan menurut aspek perkembangan.</p>
+<div class="ages" id="ages" role="group" aria-label="Pilih usia anak"></div>
+<div class="grid" id="guide"></div>
+<p class="note">Panduan ini bersifat umum dan edukatif. Setiap anak berkembang dengan kecepatan berbeda. Panduan ini tidak menggantikan <em>screening</em> atau diagnosis. Jika Ibu/Bapak khawatir dengan perkembangan anak, konsultasikan dengan psikolog atau tenaga kesehatan.</p>
+</main>
+<footer>Sistem informasi <em>parenting</em> Edukasi Ceria.<div class="who">Salwa Febrina Hendri · Universitas Teuku Umar</div></footer>
+<script>
+var AGES=[
+{k:'0–12 bulan',ciri:['Mulai menatap wajah dan tersenyum membalas','Mengikuti benda dengan mata dan menoleh ke arah suara','Mengoceh, lalu belajar tengkurap, duduk, dan merangkak'],
+a:{'Motorik':['Letakkan bayi tengkurap di alas yang aman saat terjaga dan diawasi, beberapa menit beberapa kali sehari.','Taruh mainan sedikit di luar jangkauan agar bayi berusaha meraih.','Bantu bayi duduk bersandar saat sudah mulai kuat menahan kepala.'],
+'Bahasa':['Ajak bicara saat memandikan, menyuapi, dan mengganti popok.','Tirukan celotehnya, lalu beri jeda agar ia “menjawab”.','Nyanyikan lagu dan bacakan buku bergambar bertekstur.'],
+'Kognitif':['Mainkan ciluk-ba berulang kali.','Tunjukkan mainan berwarna cerah dan gerakkan perlahan agar diikuti mata.','Beri benda aman dengan tekstur berbeda untuk dipegang.'],
+'Sosial-emosional':['Tatap mata dan peluk bayi saat menyusui atau menyuapi.','Respons tangisan dengan tenang dan konsisten.','Kenalkan bayi dengan anggota keluarga secara bertahap.']},
+tips:['Bermain 10–15 menit lalu istirahat, perhatikan tanda bayi lelah.','Hindari memberi gawai pada bayi; interaksi langsung jauh lebih bermanfaat.'],aman:'Jauhkan benda kecil yang bisa tertelan, awasi saat tengkurap, dan tidurkan bayi terlentang.'},
+{k:'1–2 tahun',ciri:['Mulai berdiri dan berjalan, awalnya dengan pegangan','Menunjuk benda yang diinginkan dan memahami perintah sederhana','Mengucapkan beberapa kata'],
+a:{'Motorik':['Ajak berjalan dengan pegangan, lalu dilepas perlahan.','Beri wadah dan benda aman untuk dimasukkan dan dikeluarkan.','Ajak mencoret dengan krayon besar di kertas.'],
+'Bahasa':['Sebutkan nama benda di sekitar saat memegangnya.','Bacakan buku bergambar tiap hari dan minta anak menunjuk gambar.','Perluas ucapannya, misalnya anak berkata “mama” lalu Ibu menjawab “mama di sini”.'],
+'Kognitif':['Ajak menumpuk balok dan merobohkannya.','Sembunyikan mainan di bawah kain lalu minta dicari.','Kenalkan bentuk besar dan kecil lewat mainan.'],
+'Sosial-emosional':['Bermain bersama dan beri pujian atas usahanya.','Ajarkan melambai dan mengucapkan terima kasih.','Beri pilihan sederhana, misalnya dua baju yang boleh dipakai.']},
+tips:['Ulangi kegiatan yang sama; anak belajar dari pengulangan.','Beri aturan singkat dan konsisten, hindari terlalu banyak larangan.'],aman:'Amankan benda kecil, kabel, dan tangga; awasi saat anak mulai berjalan.'},
+{k:'2–3 tahun',ciri:['Berjalan lancar, mulai berlari dan menendang bola','Menyusun kalimat dua sampai tiga kata','Ingin melakukan banyak hal sendiri'],
+a:{'Motorik':['Ajak menendang dan melempar bola.','Ajak mencoret, meremas play dough, dan memindahkan benda dengan sendok.','Beri kesempatan naik turun tangga dengan pendampingan.'],
+'Bahasa':['Tanyakan “ini apa?” dan beri waktu anak menjawab.','Bacakan cerita pendek dan ajak menebak gambar.','Ajak bernyanyi lagu anak dengan gerakan.'],
+'Kognitif':['Mencocokkan bentuk dan warna sederhana.','Menyusun puzzle yang besar dan sedikit kepingannya.','Ajak mengelompokkan benda, misalnya mainan dan sendok.'],
+'Sosial-emosional':['Latih bermain bergiliran dengan anggota keluarga.','Bantu anak menyebut perasaan: senang, sedih, marah.','Beri tugas kecil, misalnya meletakkan sepatu pada tempatnya.']},
+tips:['Saat anak mengamuk, tetap tenang dan temani sampai reda, baru ajak bicara.','Batasi dan dampingi waktu layar bila anak menontonnya.'],aman:'Awasi saat memanjat dan bermain di luar rumah; simpan obat dan bahan pembersih.'},
+{k:'3–5 tahun',ciri:['Berlari, melompat, dan mulai menggunakan gunting anak','Bercerita dengan kalimat yang lebih panjang dan banyak bertanya “mengapa”','Mulai bermain peran dan bermain bersama teman'],
+a:{'Motorik':['Ajak melompat, menari, dan bermain halang rintang di rumah.','Latih menggunting kertas dengan gunting anak yang aman.','Ajak meronce, menggambar, dan menulis garis serta bentuk.'],
+'Bahasa':['Minta anak bercerita tentang harinya.','Jawab pertanyaan “mengapa” dengan jawaban singkat, atau ajak mencari jawabannya bersama.','Bacakan buku dan tanya kelanjutan ceritanya.'],
+'Kognitif':['Menghitung benda di rumah, misalnya sendok atau sandal.','Menyusun puzzle dan permainan mencocokkan kartu.','Mengenal warna, huruf, dan angka lewat permainan.'],
+'Sosial-emosional':['Bermain peran, misalnya berpura-pura jadi dokter atau penjual.','Bantu anak mengenali dan menyebut perasaannya.','Beri tugas kecil dan ajarkan menunggu giliran serta berbagi.']},
+tips:['Beri pujian pada usaha, bukan hanya hasil.','Siapkan rutinitas harian yang jelas agar anak merasa aman.'],aman:'Awasi penggunaan gunting dan alat gambar, serta saat bermain di luar rumah.'}
+];
+var $=function(i){return document.getElementById(i)};
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function renderAges(sel){
+ $('ages').innerHTML=AGES.map(function(x,i){return '<button data-i="'+i+'" aria-pressed="'+(i===sel)+'">'+x.k+'</button>'}).join('');
+ var g=AGES[sel],h='<div class="card wide"><h3>Yang umum terlihat pada usia ini</h3><ul>'+g.ciri.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul><p class="sm">Setiap anak berkembang dengan kecepatannya sendiri.</p></div>';
+ h+=Object.keys(g.a).map(function(k){return '<div class="card"><h3>'+k+'</h3><ul>'+g.a[k].map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>'}).join('');
+ h+='<div class="card"><h3>Tips untuk orang tua</h3><ul>'+g.tips.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>';
+ h+='<div class="card warn"><h3>Perhatikan keamanan</h3><p>'+esc(g.aman)+'</p></div>';
+ $('guide').innerHTML=h;
+}
+$('ages').addEventListener('click',function(e){var b=e.target.closest('button');if(b)renderAges(+b.dataset.i)});
+renderAges(0);
+</script>
+</body>
+</html>
